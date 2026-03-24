@@ -2,6 +2,10 @@ const express = require('express');
 const router = express.Router();
 const { check } = require('express-validator');
 const { register } = require('../../controllers/users');
+const validateToken = require('../../middleware/auth');
+const { getCurrentUser } = require('../../controllers/auth');
+
+router.get('/me', validateToken, getCurrentUser);
 
 router.post(
   '/',
